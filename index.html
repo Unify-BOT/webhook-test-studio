@@ -13,20 +13,20 @@
 </head>
 <body>
 <header class="top"><div class="top-inner">
-  <a href="./" class="brand" aria-label="Webhook検証スタジオの先頭"><span class="brand-mark"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M8 18h9m1-9v18m1-9h9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="8" cy="18" r="3.5"/><circle cx="18" cy="9" r="3.5"/><circle cx="18" cy="27" r="3.5"/><circle cx="28" cy="18" r="3.5"/></svg></span><span>Webhook検証スタジオ</span></a>
-  <span class="status-pill"><i></i> 端末内処理</span>
+  <a href="./" class="brand" aria-label="Webhook検証スタジオの先頭"><span class="brand-mark"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M8 18h9m1-9v18m1-9h9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="8" cy="18" r="3.5"/><circle cx="18" cy="9" r="3.5"/><circle cx="18" cy="27" r="3.5"/><circle cx="28" cy="18" r="3.5"/></svg></span><h1>Webhook検証スタジオ</h1></a>
+  <p class="status-text">端末内処理・実送信なし</p>
 </div></header>
 <main class="wrap">
-  <section class="intro"><div><p class="eyebrow">開発・運用ツール</p><h1>Webhook検証スタジオ</h1><p class="lead">送信前のメッセージを整える。受信した署名を確かめる。実サービスに触れず、落ち着いて検証できます。</p></div><div class="privacy-box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 4 8 9 10 5-2 9-5 9-10V6l-9-4Z"/><path d="m8 12 3 3 5-6"/></svg><div><strong>通信しない設計</strong><span>入力・秘密鍵・画像URLを送信しません。</span></div></div></section>
-  <nav class="tabs" aria-label="検証ツール"><button id="tab-compose" class="tab active" aria-controls="compose" aria-pressed="true" type="button"><span class="tab-index">01</span> メッセージ作成</button><button id="tab-signature" class="tab" aria-controls="signature" aria-pressed="false" type="button"><span class="tab-index">02</span> 署名検証</button><button id="tab-mock" class="tab" aria-controls="mock" aria-pressed="false" type="button"><span class="tab-index">03</span> 模擬送信</button></nav>
+  <nav class="tabs" aria-label="検証ツール"><button id="tab-compose" class="tab active" aria-controls="compose" aria-pressed="true" type="button">メッセージ作成</button><button id="tab-signature" class="tab" aria-controls="signature" aria-pressed="false" type="button">署名検証</button><button id="tab-mock" class="tab" aria-controls="mock" aria-pressed="false" type="button">模擬送信</button></nav>
   <section id="compose" class="panel" aria-labelledby="tab-compose">
+    <nav class="jump-nav" aria-label="メッセージ作成の移動"><a href="#editor-start">編集</a><a href="#preview-card">プレビュー</a><a href="#output-card">出力JSON</a></nav>
     <div class="work-grid"><div class="edit-stack">
-      <article class="card"><div class="card-head"><div><span class="section-no">メッセージ</span><h2>送信内容を編集する</h2><p>Discordの一般的なWebhookメッセージ形式です。</p></div><div class="head-actions"><button class="button ghost" id="loadSample" type="button">サンプル</button><button class="button ghost" id="clearDraft" type="button">初期化</button></div></div>
+      <article class="card" id="editor-start"><div class="card-head"><div><h2>送信内容を編集する</h2><p>Discordの一般的なWebhookメッセージ形式です。</p></div><div class="head-actions"><button class="button ghost" id="loadSample" type="button">サンプル</button><button class="button ghost" id="clearDraft" type="button">初期化</button></div></div>
         <div class="form-grid"><label>送信者名 <span>任意</span><input id="username" maxlength="256" placeholder="例：運用チーム"></label><label>アバターURL <span>任意・未読込</span><input id="avatar" maxlength="4096" type="text" inputmode="url" placeholder="https://..." autocomplete="off" spellcheck="false"></label></div>
         <label class="block-label">本文 <span class="counter" id="contentCount">0 / 2,000</span><textarea id="content" rows="4" maxlength="12000" placeholder="メッセージを入力" spellcheck="false"></textarea></label>
         <div class="inline-note"><span class="shield-icon">✓</span><div><strong>メンション通知を抑止</strong><p>出力JSONには allowed_mentions.parse: [] が必ず付きます。実送信は行いません。</p></div></div>
       </article>
-      <article class="card"><div class="card-head"><div><span class="section-no">詳細カード</span><h2>Embed</h2><p>最大10件。選択して編集できます。</p></div><button class="button primary" id="addEmbed" type="button">＋ 追加</button></div>
+      <article class="card"><div class="card-head"><div><h2>Embed</h2><p>最大10件。選択して編集できます。</p></div><button class="button primary" id="addEmbed" type="button">＋ 追加</button></div>
         <div id="embedTabs" class="embed-tabs"></div><div id="embedEditor" class="embed-editor"></div>
       </article>
       <article class="card"><div class="card-head"><div><h2>JSONを読み込む</h2><p>対応項目だけを受け付け、未対応の項目を黙って削除しません。</p></div></div>
@@ -34,21 +34,21 @@
         <div class="button-row"><button class="button primary" id="importBtn" type="button">JSONを適用</button><button class="button ghost" id="clearImport" type="button">消去</button></div><p id="importStatus" class="small-status" role="status"></p>
       </article>
     </div><aside class="result-stack">
-      <article class="card preview-card"><div class="card-head"><div><span class="section-no">表示イメージ</span><h2>リアルタイムプレビュー</h2><p>独自の参考表示。実際のDiscord表示と異なる場合があります。</p></div><span class="live-pill"><i></i> 更新中</span></div>
+      <article class="card preview-card" id="preview-card"><div class="card-head"><div><h2>プレビュー</h2><p>独自の参考表示。実際のDiscord表示と異なる場合があります。</p></div><span class="live-text">入力に連動</span></div>
         <div id="preview" class="preview-window" aria-label="メッセージプレビュー"></div><p class="muted small">画像やリンク先は読み込みません。Markdownは文字として表示します。</p>
       </article>
       <article class="card validation-card"><div class="card-head"><div><h2>入力チェック</h2><p>文字数、件数、URL形式などを検証します。</p></div><span id="validationBadge" class="badge"></span></div>
         <div class="metrics"><div><span>本文</span><strong id="metricContent">0</strong><small> / 2,000</small></div><div><span>Embed件数</span><strong id="metricEmbeds">0</strong><small> / 10</small></div><div><span>Embed文字数</span><strong id="metricTotal">0</strong><small> / 6,000</small></div></div>
         <div id="validationIssues" class="issues" aria-live="polite"></div>
       </article>
-      <article class="card output-card"><div class="card-head"><div><h2>出力JSON</h2><p id="jsonSize">0 B</p></div><div class="head-actions"><button class="button ghost" id="copyJson" type="button">コピー</button><button class="button ghost" id="saveJson" type="button">保存</button></div></div>
+      <article class="card output-card" id="output-card"><div class="card-head"><div><h2>出力JSON</h2><p id="jsonSize">0 B</p></div><div class="head-actions"><button class="button ghost" id="copyJson" type="button">コピー</button><button class="button ghost" id="saveJson" type="button">保存</button></div></div>
         <label class="sr-only" for="outputJson">出力JSON</label><textarea class="code-output" id="outputJson" readonly rows="11" spellcheck="false" aria-describedby="jsonState"></textarea><p id="jsonState" role="status" class="small-status">安全なJSONを生成します。</p>
       </article>
     </aside></div>
   </section>
   <section id="signature" class="panel" hidden aria-labelledby="tab-signature">
     <div class="work-grid signature-grid">
-      <article class="card"><div class="card-head"><div><span class="section-no">受信側の検証</span><h2>Webhook署名を検証する</h2><p>HMAC-SHA256に対応。Web Cryptoで照合します。</p></div><button class="button ghost" id="sigSample" type="button">架空サンプル</button></div>
+      <article class="card"><div class="card-head"><div><h2>Webhook署名を検証する</h2><p>HMAC-SHA256に対応。Web Cryptoで照合します。</p></div><button class="button ghost" id="sigSample" type="button">架空サンプル</button></div>
         <label class="block-label">署名形式<select id="sigKind"><option value="github">GitHub（X-Hub-Signature-256）</option><option value="stripe">Stripe（Stripe-Signature）</option><option value="hmac">汎用HMAC-SHA256（16進数）</option></select></label>
         <label class="block-label">署名用の秘密鍵 <span>検証後に消去</span><input id="secret" type="password" maxlength="4096" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Webhookの署名用シークレット"></label>
         <label class="block-label">受信した署名ヘッダー<textarea id="sigHeader" class="code-input compact" rows="3" maxlength="4096" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sha256=..."></textarea></label>
@@ -65,7 +65,7 @@
     </div>
   </section>
   <section id="mock" class="panel" hidden aria-labelledby="tab-mock">
-    <div class="work-grid"><article class="card"><div class="card-head"><div><span class="section-no">通信なしのリハーサル</span><h2>模擬送信</h2><p>作成中のJSONを使い、受信側の応答を再現します。</p></div><span class="badge neutral">模擬のみ</span></div>
+    <div class="work-grid"><article class="card"><div class="card-head"><div><h2>模擬送信</h2><p>作成中のJSONを使い、受信側の応答を再現します。</p></div><span class="badge neutral">模擬のみ</span></div>
       <div class="request-line"><span class="method">POST</span><span>/webhook（模擬）</span></div><div class="request-facts"><span>Content-Type: application/json</span><span id="mockSize">0 B</span></div>
       <label class="block-label">再現する応答<select id="mockStatus"><option value="204">204 成功（本文なし）</option><option value="200">200 成功（JSON応答）</option><option value="400">400 入力エラー</option><option value="401">401 認証エラー</option><option value="429">429 レート制限</option><option value="500">500 サーバーエラー</option></select></label>
       <label class="block-label">送信予定のJSON<textarea id="mockPayload" class="code-output" rows="10" readonly spellcheck="false"></textarea></label>

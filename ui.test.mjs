@@ -39,6 +39,12 @@ test("実Chromium: 1280・390・320px、メッセージ・署名・模擬応答"
     await until(()=>run("document.readyState==='complete' && !!document.querySelector('#preview .rich-card')"));
     assert.equal(await run("innerWidth"),width);assert.ok(await run("document.documentElement.scrollWidth<=innerWidth+1"),"横スクロール：メッセージ "+width);
     assert.ok(await run("document.querySelector('#validationBadge').textContent==='形式OK'"));
+    for(const target of ["preview-card","output-card","editor-start"]){
+      await run("document.querySelector('.jump-nav a[href=\"#"+target+"\"]').click();true");
+      await until(()=>run("location.hash==='#"+target+"'"));
+    }
+    assert.ok(await run("document.querySelector('.jump-nav').getBoundingClientRect().width<=innerWidth"));
+
     const p=await run("JSON.parse(document.querySelector('#outputJson').value)");assert.deepEqual(p.allowed_mentions.parse,[]);
     await run(`(()=>{const i=document.getElementById('importJson');i.value=JSON.stringify({content:'@everyone <literal> <img src="https://example.invalid/nonfetch.png">',embeds:[{title:'架空',image:{url:'https://example.invalid/placeholder.png'}}],allowed_mentions:{parse:['everyone']}});document.getElementById('importBtn').click();return true})()`);
     assert.ok(await run("document.querySelector('#preview').textContent.includes('<img src=') && document.querySelector('#preview img')===null"));
